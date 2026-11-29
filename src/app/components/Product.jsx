@@ -1,8 +1,15 @@
+"use client"
+
 import Link from "next/link";
+import { useContext } from "react";
+import { CartContext } from "../contexts/CartContext";
 
 export default function Product({product}){
+
+    const {addToCart} = useContext(CartContext);
+
     return(
-        <div className="bg-white p-4 m-2  rounded-xl shadow-md border border-gray-200 hover:shadow-lg transition duration-300">
+        <div className="bg-gradient-to-br  from-[#dceafa] via-[#c5d9ef] to-[#a9c5e2] p-6 m-2 border border-white/70 rounded-2xl shadow-lg hover:shadow-xl transition duration-300">
 
             <img
                 src={product.image}
@@ -18,7 +25,7 @@ export default function Product({product}){
                 ${product.price}
             </p>
 
-            <button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition duration-200 mb-3">
+            <button onClick={()=>{addToCart(product)}} className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition duration-200 mb-3">
                 Add to cart
             </button>
 
