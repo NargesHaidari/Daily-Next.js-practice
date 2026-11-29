@@ -1,4 +1,3 @@
-
 "use client"
 
 import Link from "next/link";
@@ -7,10 +6,10 @@ import { CartContext } from "../contexts/CartContext";
 
 export default function Cart() {
 
-    const {cart , removeFromCart} = useContext(CartContext);
+    const {cart , removeFromCart, productAmount} = useContext(CartContext);
 
     const total = cart.reduce(
-        (sum, product) => sum + product.price,
+        (sum, product) => sum + product.price * product.quantity,
         0
     );
 
@@ -52,6 +51,8 @@ export default function Cart() {
                                 <p className="font-bold text-blue-600">
                                     ${product.price.toFixed(2)}
                                 </p>
+
+                                <input onChange={(event)=>{productAmount(product.id, Number(event.target.value))}} className="w-10 border px-1 rounded" type="number" value={product.quantity} min="1" />
 
                                 <button
                                     onClick={()=>{removeFromCart(product.id)}}
