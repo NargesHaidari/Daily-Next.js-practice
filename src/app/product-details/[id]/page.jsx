@@ -1,5 +1,21 @@
 import Link from "next/link";
 
+export async function generateMetadata({params}){
+
+    const {id} = await params;
+    const response = await fetch(`http://fakestoreapi.com/products/${id}`);
+    const data = await response.json();
+
+    return{
+        title: data.title,
+        description: data.description,
+        openGraph: {
+        title: data.title,
+        description: data.description,
+        }
+    }
+}
+
 export default async function ProductDetails({params}){
     const {id} = await params;
     const response = await fetch(`http://fakestoreapi.com/products/${id}`);
