@@ -1,6 +1,6 @@
 "use client"
 
-import { createContext, useState } from "react";
+import { createContext, useEffect, useState } from "react";
 
 
 export const CartContext = createContext();
@@ -8,6 +8,26 @@ export const CartContext = createContext();
 export function CartProvider({children}){
 
     const [cart, setCart] = useState([]);
+    const [loaded, setLoaded] = useState(false);
+
+    useEffect(
+        ()=>{
+            const cartLocal = JSON.parse(localStorage.getItem("cart"));
+
+            if(cartLocal){
+                setCart(cartLocal)
+            }
+            setLoaded(true);
+        }
+    , [])
+
+    useEffect(
+        ()=>{
+            if(!loaded) return;
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+        }
+    , [cart, loaded])
 
     function addToCart(product){
         setCart(prev => {
